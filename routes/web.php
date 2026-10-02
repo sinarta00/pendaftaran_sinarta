@@ -23,6 +23,7 @@ Route::get('/', function () {
 Route::get('/ak3u-kemnaker', [AK3UController::class, 'showKemnakerForm'])->name('ak3u.kemnaker');
 Route::get('/ak3u-bnsp', [AK3UController::class, 'showBNSPForm'])->name('ak3u.bnsp');
 Route::post('/ak3u/register', [AK3UController::class, 'store'])->name('ak3u.store');
+Route::post('/referral/check', [AK3UController::class, 'checkReferral'])->name('referral.check');
 Route::get('/registration-success', [AK3UController::class, 'success'])->name('registration.success');
 
 // Perpanjangan AK3U BNSP Routes

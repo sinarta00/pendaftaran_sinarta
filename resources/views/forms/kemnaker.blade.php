@@ -423,21 +423,18 @@
     </div>
 
     <!-- Kode Referral -->
-    <!--<div class="form-group">-->
-    <!--    <label class="form-label">Kode Referral <span style="color: #666;">(Opsional)</span></label>-->
-    <!--    <div class="input-wrapper">-->
-    <!--        <input type="text" name="referral_code" class="form-input" placeholder="Masukkan kode referral jika ada" value="{{ old('referral_code') }}">-->
-    <!--        <div class="input-icon">-->
-    <!--            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">-->
-    <!--                <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"></path>-->
-    <!--            </svg>-->
-    <!--        </div>-->
-    <!--    </div>-->
-    <!--    <small class="help-text">Jika Anda memiliki kode referral dari rekan/partner, masukkan di sini</small>-->
-    <!--    @error('referral_code')-->
-    <!--        <small class="error-text">{{ $message }}</small>-->
-    <!--    @enderror-->
-    <!--</div>-->
+    <div class="form-group">
+        <label class="form-label">Kode Referral <span style="color: #666;">(Opsional)</span></label>
+        <div class="input-wrapper" style="display: flex; gap: 0.5rem; align-items: center;">
+            <input type="text" name="referral_code" id="referral_code_input" class="form-input" placeholder="Masukkan kode referral jika ada" value="{{ old('referral_code') }}" style="text-transform: uppercase;">
+            <button type="button" id="check_referral_btn" style="padding: 0.75rem 1rem; background: #2563eb; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background 0.2s;">Cek Kode</button>
+        </div>
+        <div id="referral_feedback" style="margin-top: 0.5rem; font-size: 0.875rem; display: none;"></div>
+        <small class="help-text">Jika Anda memiliki kode referral dari perusahaan/mitra, masukkan di sini untuk mendapatkan potongan harga.</small>
+        @error('referral_code')
+            <small class="error-text">{{ $message }}</small>
+        @enderror
+    </div>
 
     <!-- Agreement -->
     <div class="form-group checkbox-terms">
@@ -478,6 +475,61 @@ document.addEventListener('DOMContentLoaded', function() {
     const btnText = submitBtn.querySelector('.btn-text');
     const btnLoading = submitBtn.querySelector('.btn-loading');
     
+    // Referral Code Check Logic
+    const referralInput = document.getElementById('referral_code_input');
+    const checkBtn = document.getElementById('check_referral_btn');
+    const feedback = document.getElementById('referral_feedback');
+    const scheduleSelect = document.querySelector('select[name="training_schedule_id"]');
+
+    if (checkBtn && referralInput) {
+        checkBtn.addEventListener('click', function() {
+            const code = referralInput.value.trim();
+            if (!code) {
+                feedback.style.display = 'block';
+                feedback.style.color = '#dc2626';
+                feedback.innerHTML = '⚠️ Harap masukkan kode referral.';
+                return;
+            }
+
+            checkBtn.disabled = true;
+            checkBtn.innerText = 'Memeriksa...';
+            feedback.style.display = 'none';
+
+            fetch('{{ route("referral.check") }}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                },
+                body: JSON.stringify({
+                    code: code,
+                    training_schedule_id: scheduleSelect ? scheduleSelect.value : null
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                checkBtn.disabled = false;
+                checkBtn.innerText = 'Cek Kode';
+                feedback.style.display = 'block';
+
+                if (data.valid) {
+                    feedback.style.color = '#059669';
+                    feedback.innerHTML = '✅ ' + data.message + (data.owner_name ? ' (Mitra: <strong>' + data.owner_name + '</strong>)' : '');
+                } else {
+                    feedback.style.color = '#dc2626';
+                    feedback.innerHTML = '❌ ' + data.message;
+                }
+            })
+            .catch(err => {
+                checkBtn.disabled = false;
+                checkBtn.innerText = 'Cek Kode';
+                feedback.style.display = 'block';
+                feedback.style.color = '#dc2626';
+                feedback.innerHTML = '❌ Terjadi kesalahan saat mengecek kode referral.';
+            });
+        });
+    }
+
     form.addEventListener('submit', function(e) {
         const recaptchaResponse = grecaptcha.getResponse();
         if (!recaptchaResponse) {

@@ -35,6 +35,9 @@ class Participant extends Model
     'company_phone',
     'information_source',
     'referral_code',
+    'referral_code_id',
+    'discount_amount',
+    'commission_amount',
     'status',
     'invoice_file',
     'golongan_darah',
@@ -44,6 +47,8 @@ class Participant extends Model
     protected $casts = [
         'birth_date' => 'date',
         'agreement_checkbox' => 'boolean',
+        'discount_amount' => 'decimal:2',
+        'commission_amount' => 'decimal:2',
     ];
 
     protected static function boot()
@@ -53,6 +58,11 @@ class Participant extends Model
         static::creating(function ($participant) {
             $participant->registration_number = 'AK3U-' . date('Y') . '-' . str_pad(rand(1, 9999), 4, '0', STR_PAD_LEFT);
         });
+    }
+
+    public function referralCode()
+    {
+        return $this->belongsTo(ReferralCode::class);
     }
 
     public function trainingSchedule()
