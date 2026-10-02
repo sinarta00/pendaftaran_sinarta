@@ -56,7 +56,7 @@ class UpcomingTrainingWidget extends BaseWidget
                     ->color('secondary'),
                 Tables\Columns\TextColumn::make('price')
                     ->label('Harga')
-                    ->money('IDR')
+                    ->formatStateUsing(fn ($state) => $state ? 'Rp ' . number_format($state, 0, ',', '.') : 'Rp 0')
                     ->weight('medium'),
             ])
             ->paginated([5, 10, 25]);

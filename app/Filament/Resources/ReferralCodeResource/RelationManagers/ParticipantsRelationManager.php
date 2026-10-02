@@ -53,11 +53,11 @@ class ParticipantsRelationManager extends RelationManager
                     ->wrap(),
                 Tables\Columns\TextColumn::make('discount_amount')
                     ->label('Diskon Peserta')
-                    ->money('IDR')
+                    ->formatStateUsing(fn ($state) => $state ? 'Rp ' . number_format($state, 0, ',', '.') : 'Rp 0')
                     ->sortable(),
                 Tables\Columns\TextColumn::make('commission_amount')
                     ->label('Komisi Pemilik')
-                    ->money('IDR')
+                    ->formatStateUsing(fn ($state) => $state ? 'Rp ' . number_format($state, 0, ',', '.') : 'Rp 0')
                     ->sortable(),
                 Tables\Columns\TextColumn::make('created_at')
                     ->label('Tanggal Daftar')

@@ -80,7 +80,7 @@ class PaymentResource extends Resource
                     }),
                 Tables\Columns\TextColumn::make('amount')
                     ->label('Jumlah')
-                    ->money('IDR'),
+                    ->formatStateUsing(fn ($state) => $state ? 'Rp ' . number_format($state, 0, ',', '.') : 'Rp 0'),
                 Tables\Columns\TextColumn::make('payment_date')
                     ->label('Tanggal')
                     ->date(),

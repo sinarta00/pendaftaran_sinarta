@@ -83,7 +83,7 @@ class TrainingScheduleResource extends Resource
                     }),
                 Tables\Columns\TextColumn::make('price')
                     ->label('Harga')
-                    ->money('IDR'),
+                    ->formatStateUsing(fn ($state) => $state ? 'Rp ' . number_format($state, 0, ',', '.') : 'Rp 0'),
                 Tables\Columns\IconColumn::make('is_active')
                     ->label('Aktif')
                     ->boolean(),
