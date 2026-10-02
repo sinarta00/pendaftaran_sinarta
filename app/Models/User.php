@@ -31,7 +31,6 @@ class User extends Authenticatable implements FilamentUser
 
     public function canAccessPanel(Panel $panel): bool
     {
-        // hanya izinkan login untuk email admin tertentu
-        return $this->email === 'admin@sinartamjs.com';
+        return true;
     }
 }

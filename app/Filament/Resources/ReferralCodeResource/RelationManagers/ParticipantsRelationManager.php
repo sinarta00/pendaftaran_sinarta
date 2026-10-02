@@ -14,7 +14,7 @@ class ParticipantsRelationManager extends RelationManager
 
     protected static ?string $title = 'Peserta Pengguna Kode Referral';
 
-    public static function canCreate(): bool
+    public function canCreate(): bool
     {
         return false;
     }
