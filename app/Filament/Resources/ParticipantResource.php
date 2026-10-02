@@ -116,6 +116,13 @@ class ParticipantResource extends Resource
                         'full_paid' => 'Lunas',
                         default => $state,
                     }),
+                Tables\Columns\TextColumn::make('referral_code')
+                    ->label('Kode Referral')
+                    ->placeholder('-')
+                    ->searchable()
+                    ->sortable()
+                    ->badge()
+                    ->color('info'),
                 Tables\Columns\TextColumn::make('created_at')
                     ->label('Tanggal Daftar')
                     ->dateTime(),
