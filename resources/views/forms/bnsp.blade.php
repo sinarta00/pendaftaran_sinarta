@@ -309,24 +309,6 @@
     >
     </x-form-select>
 
-    <!-- Referral -->
-    <div class="form-group">
-        <label class="form-label">Referral Alumni <span style="color: #666;">(Opsional)</span></label>
-        <div class="input-wrapper">
-            <input type="text" name="referral_info" class="form-input" placeholder="Contoh: Budi Santoso - 081234567890" value="{{ old('referral_info') }}">
-            <div class="input-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                    <circle cx="12" cy="7" r="4"></circle>
-                </svg>
-            </div>
-        </div>
-        <small class="help-text">Isi Nama Lengkap Alumni & No. WhatsApp</small>
-        @error('referral_info')
-            <small class="error-text">{{ $message }}</small>
-        @enderror
-    </div>
-
     <!-- Kode Referral -->
     <div class="form-group">
         <label class="form-label">Kode Referral <span style="color: #666;">(Opsional)</span></label>
@@ -335,7 +317,7 @@
             <button type="button" id="check_referral_btn" style="padding: 0.75rem 1rem; background: #2563eb; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background 0.2s;">Cek Kode</button>
         </div>
         <div id="referral_feedback" style="margin-top: 0.5rem; font-size: 0.875rem; display: none;"></div>
-        <small class="help-text">Jika Anda memiliki kode referral dari perusahaan/mitra, masukkan di sini untuk mendapatkan potongan harga.</small>
+        <small class="help-text">Jika Anda memiliki kode referral dari alumni, perusahaan, atau mitra, masukkan di sini untuk mendapatkan potongan harga.</small>
         @error('referral_code')
             <small class="error-text">{{ $message }}</small>
         @enderror
