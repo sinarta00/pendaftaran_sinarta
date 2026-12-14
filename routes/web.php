@@ -11,6 +11,8 @@ use App\Http\Controllers\TotController;
 use App\Http\Controllers\SkpController;
 use App\Http\Controllers\PopController;
 use App\Http\Controllers\PopDocumentController;
+use App\Http\Controllers\RbiController;
+use App\Http\Controllers\RbiDocumentController;
 $zip = new \ZipArchive();
 
 
@@ -53,6 +55,13 @@ Route::get('/pop-success', [PopController::class, 'success'])->name('pop.success
 // POP Document Routes
 Route::get('/pop-documents/{participant}', [PopDocumentController::class, 'show'])->name('pop.documents.show');
 Route::post('/pop-documents/{participant}', [PopDocumentController::class, 'store'])->name('pop.documents.store');
+
+// Risk Based Inspection (RBI) Routes
+Route::get('/risk-based-inspection', [RbiController::class, 'showForm'])->name('rbi.form');
+Route::post('/risk-based-inspection/register', [RbiController::class, 'store'])->name('rbi.store');
+Route::get('/risk-based-inspection-success', [RbiController::class, 'success'])->name('rbi.success');
+Route::get('/rbi-documents/{participant}', [RbiDocumentController::class, 'show'])->name('rbi.documents.show');
+Route::post('/rbi-documents/{participant}', [RbiDocumentController::class, 'store'])->name('rbi.documents.store');
 
 Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
     

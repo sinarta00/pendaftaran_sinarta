@@ -40,6 +40,7 @@ class TrainingScheduleResource extends Resource
                     'kemnaker' => 'Kemnaker',
                     'bnsp' => 'BNSP',
                     'pop' => 'POP BNSP',
+                    'rbi' => 'Risk Based Inspection',
                 ])
                 ->required(),
             Forms\Components\TextInput::make('price')
@@ -80,6 +81,8 @@ class TrainingScheduleResource extends Resource
                         'kemnaker' => 'success',
                         'bnsp' => 'warning',
                         'pop' => 'info',
+                        'rbi' => 'danger',
+                        default => 'gray',
                     }),
                 Tables\Columns\TextColumn::make('price')
                     ->label('Harga')
@@ -98,6 +101,7 @@ class TrainingScheduleResource extends Resource
                         'kemnaker' => 'Kemnaker',
                         'bnsp' => 'BNSP',
                         'pop' => 'POP BNSP',
+                        'rbi' => 'Risk Based Inspection',
                     ]),
                 Tables\Filters\TernaryFilter::make('is_active')
                     ->label('Status Aktif'),

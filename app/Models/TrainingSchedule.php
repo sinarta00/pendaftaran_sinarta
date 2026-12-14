@@ -39,4 +39,9 @@ class TrainingSchedule extends Model
     {
         return $this->hasMany(PopParticipant::class);
     }
+
+    public function rbiParticipants()
+    {
+        return $this->hasMany(RbiParticipant::class);
+    }
 }

@@ -249,6 +249,23 @@
         transform: translateY(-2px);
     }
 
+    .card-rbi .card-icon {
+        background: linear-gradient(135deg, #a61e1e, #820000);
+    }
+
+    .card-rbi .card-title {
+        color: #820000;
+    }
+
+    .card-rbi .card-button {
+        background: linear-gradient(135deg, #a61e1e, #820000);
+    }
+
+    .card-rbi .card-button:hover {
+        background: linear-gradient(135deg, #820000, #5c0000);
+        transform: translateY(-2px);
+    }
+
     .program-card:hover .card-icon {
         transform: scale(1.1) rotate(5deg);
     }
@@ -577,6 +594,25 @@
                 </p>
                 <a href="{{ route('pop.form') }}" class="card-button">
                     <span>Daftar POP</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12,5 19,12 12,19"></polyline>
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Risk Based Inspection Card -->
+            <div class="program-card card-rbi">
+                <div class="card-icon">
+                    RBI
+                </div>
+                <h2 class="card-title">Risk Based Inspection</h2>
+                <p class="card-description">
+                    Pelatihan Risk Based Inspection untuk tenaga kerja di bidang mesin-mesin industri.
+                    Tingkatkan kompetensi inspeksi berbasis risiko Anda.
+                </p>
+                <a href="{{ route('rbi.form') }}" class="card-button">
+                    <span>Daftar RBI</span>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <line x1="5" y1="12" x2="19" y2="12"></line>
                         <polyline points="12,5 19,12 12,19"></polyline>

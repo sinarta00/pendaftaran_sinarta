@@ -2,7 +2,9 @@
 // app/Http/Requests/StoreParticipantRequest.php
 namespace App\Http\Requests;
 
+use App\Enums\InformationSource;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 use App\Models\ReferralCode; // 👈 TAMBAH INI
 
 class StoreParticipantRequest extends FormRequest
@@ -46,7 +48,7 @@ class StoreParticipantRequest extends FormRequest
         
             'training_schedule_id' => 'required|exists:training_schedules,id',
             'shirt_size' => 'required|in:S,M,L,XL,XXL',
-            'information_source' => 'required|in:Rekan,Poster,Banner,Instagram,Facebook,Tiktok',
+            'information_source' => ['required', Rule::in(array_column(InformationSource::cases(), 'value'))],
         
             'referral_code' => [
                 'nullable',

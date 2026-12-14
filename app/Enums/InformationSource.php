@@ -3,22 +3,30 @@ namespace App\Enums;
 
 enum InformationSource: string
 {
-    case Rekan = 'Rekan';
-    case Poster = 'Poster';
-    case Banner = 'Banner';
+    case RekomendasiTeman = 'Rekomendasi teman/rekan kerja';
+    case AlumniSinarta = 'Alumni Sinarta';
+    case PerusahaanHrdAtasan = 'Perusahaan/HRD/Atasan';
+    case KampusBemOrganisasi = 'Kampus/BEM/Organisasi';
+    case BrosurOffline = 'Brosur (Offline)';
+    case ReklameBalihoSpanduk = 'Reklame/Baliho/Spanduk';
     case Instagram = 'Instagram';
     case Facebook = 'Facebook';
     case Tiktok = 'Tiktok';
+    case Whatsapp = 'Whatsapp';
 
     public function label(): string
     {
         return match($this) {
-            self::Rekan => 'Rekan/Teman',
-            self::Poster => 'Poster',
-            self::Banner => 'Banner',
+            self::RekomendasiTeman => 'Rekomendasi teman/rekan kerja',
+            self::AlumniSinarta => 'Alumni Sinarta',
+            self::PerusahaanHrdAtasan => 'Perusahaan/HRD/Atasan',
+            self::KampusBemOrganisasi => 'Kampus/BEM/Organisasi',
+            self::BrosurOffline => 'Brosur (Offline)',
+            self::ReklameBalihoSpanduk => 'Reklame/Baliho/Spanduk',
             self::Instagram => 'Instagram',
             self::Facebook => 'Facebook',
-            self::Tiktok => 'TikTok',
+            self::Tiktok => 'Tiktok',
+            self::Whatsapp => 'Whatsapp',
         };
     }
 
